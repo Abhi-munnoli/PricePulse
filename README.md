@@ -1,140 +1,448 @@
-# PricePulse — Adaptive Dynamic Pricing & Revenue Optimization Engine
+# ⚡ PricePulse
+### Adaptive Dynamic Pricing & Revenue Optimization Engine
 
-A local, end-to-end academic implementation for retail/e-commerce price intelligence.
-It combines a FastAPI service, Streamlit analytics workspace, SQLite persistence,
-Random Forest/XGBoost demand models, constrained price optimization, and operational
-monitoring endpoints.
+<p align="center">
+  **An AI-powered pricing intelligence platform for smarter retail and e-commerce decisions.**
+</p>
 
-## Quick start (Windows 10/11)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Machine_Learning-RF%20%7C%20XGBoost-orange?style=for-the-badge" alt="Machine Learning">
+</p>
 
-1. Extract this ZIP into a writable folder (for example `A:\\PricePulse`).
-2. Install Python 3.11 or 3.12 (64-bit) and ensure the Python launcher `py` is available.
-3. Double-click `setup_windows.bat` and wait for dependency installation and model setup.
-4. Double-click `run_windows.bat`.
-5. Open the Streamlit dashboard at http://localhost:8501.
-6. API documentation is at http://127.0.0.1:8000/docs.
+---
 
-Default local demo login (change it in `.env` before sharing/deployment):
-- Username: `admin`
-- Password: `ChangeMe123!`
+## 📌 Overview
 
-If the dashboard says it cannot connect, confirm the API terminal is running at
-`http://127.0.0.1:8000/health`.
+**PricePulse** is an adaptive dynamic pricing and revenue optimization platform designed to help online retail marketplaces make intelligent, data-driven pricing decisions.
 
-## Manual start (PowerShell)
+Traditional retail platforms often rely on static pricing strategies, which can result in missed revenue opportunities, poor inventory utilization, and reduced competitiveness.
 
-From the extracted project root:
+PricePulse addresses these challenges by combining machine learning-based demand forecasting, price elasticity estimation, competitor price intelligence, and mathematical price optimization.
+
+The platform provides a centralized workspace where users can manage products, monitor inventory, analyze market prices, generate pricing recommendations, and approve price changes.
+
+## 🎯 Key Features
+
+| Feature | Description |
+|---|---|
+| 📊 Analytics Dashboard | Monitor revenue, orders, products, pricing performance, and alerts. |
+| 📦 Product Management | Add, update, search, and manage product information. |
+| 🛒 Order Management | Record customer orders and track sales activity. |
+| 🏬 Inventory Intelligence | Monitor stock levels and inventory availability. |
+| 🤖 Demand Forecasting | Estimate product demand using Random Forest and XGBoost models. |
+| 📉 Price Elasticity | Estimate how demand is associated with changes in product prices. |
+| 💡 AI Pricing Recommendations | Generate pricing suggestions based on selected business objectives. |
+| ⚖️ Price Optimization | Apply pricing constraints such as cost floor, price bounds, and inventory. |
+| 🔍 Competitor Intelligence | Record and analyze competitor price observations. |
+| 🧪 What-If Simulator | Explore potential pricing scenarios before applying changes. |
+| 🚨 Flash Sale Detection | Identify unusual order activity using rolling event windows. |
+| ✅ Approval Center | Review and approve pricing recommendations before application. |
+| 📜 Price History | Maintain a record of approved product price changes. |
+| 📡 Real-Time Monitoring | Monitor event-processing status and operational alerts. |
+
+## 🏗️ System Architecture
+
+```text
+                 ┌─────────────────────────┐
+                 │       User Interface    │
+                 │    Streamlit Dashboard  │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │       FastAPI Backend   │
+                 │ Authentication & APIs   │
+                 └────────────┬────────────┘
+                              │
+             ┌────────────────┼────────────────┐
+             ▼                ▼                ▼
+      ┌─────────────┐  ┌──────────────┐  ┌──────────────┐
+      │  SQLite DB  │  │ ML Engine    │  │ Pricing      │
+      │ Persistence │  │ RF / XGBoost │  │ Optimization │
+      └─────────────┘  └──────────────┘  └──────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │  Monitoring & Alerts    │
+                 │   Kafka + Redis Mode    │
+                 └─────────────────────────┘
+```
+
+### Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Streamlit, Plotly |
+| Backend | Python, FastAPI |
+| Database | SQLite, SQLAlchemy |
+| Machine Learning | Scikit-learn, Random Forest, XGBoost |
+| Data Processing | Pandas, NumPy |
+| Event Streaming | Apache Kafka |
+| Caching & Event Windows | Redis |
+| Testing | Pytest |
+| Deployment | Local Windows environment, Docker Compose |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Before running PricePulse, install:
+
+- Windows 10 or Windows 11
+- Python 3.11 or 3.12 (64-bit)
+- Python Launcher (`py`)
+- Git (optional)
+- Docker Desktop (only for real-time event mode)
+
+### 1. Download the Project
+
+Extract the project ZIP into a writable directory.
+
+Example:
+
+```powershell
+A:\PricePulse
+```
+
+### 2. Run the Setup Script
+
+Double-click:
+
+```text
+setup_windows.bat
+```
+
+Wait for dependency installation and model setup to complete.
+
+### 3. Start PricePulse
+
+Double-click:
+
+```text
+run_windows.bat
+```
+
+### 4. Open the Application
+
+| Service | URL |
+|---|---|
+| 📊 Streamlit Dashboard | http://localhost:8501 |
+| ⚙️ FastAPI Backend | http://127.0.0.1:8000 |
+| 📖 API Documentation | http://127.0.0.1:8000/docs |
+| ❤️ Health Check | http://127.0.0.1:8000/health |
+
+### Default Demo Login
+
+```text
+Username: admin
+Password: ChangeMe123!
+```
+
+> ⚠️ Change the default credentials in the `.env` file before sharing or deploying the application.
+
+---
+
+## 🛠️ Manual Installation (PowerShell)
+
+Run these commands from the project root.
+
+**Step 1 — Create a virtual environment**
 
 ```powershell
 py -3.11 -m venv .venv
+```
+
+**Step 2 — Activate the environment**
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+**Step 3 — Install dependencies**
+
+```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+**Step 4 — Configure environment variables**
+
+```powershell
 Copy-Item .env.example .env
+```
+
+**Step 5 — Generate training data and train models**
+
+```powershell
 python scripts\generate_data.py
 python scripts\train_models.py
 ```
 
-Open two PowerShell terminals in the project root.
+### Run the Backend
 
-Terminal 1:
+Open Terminal 1:
+
 ```powershell
 .\.venv\Scripts\Activate.ps1
 uvicorn backend.app.main:app --reload
 ```
 
-Terminal 2:
+### Run the Frontend
+
+Open Terminal 2:
+
 ```powershell
 .\.venv\Scripts\Activate.ps1
 streamlit run frontend\app.py
 ```
 
+---
 
-## Real-time event mode (Kafka + Redis)
+## ⚡ Real-Time Event Processing
 
-For the event-driven version, install and start Docker Desktop, then run:
+PricePulse also supports an event-driven execution mode using **Apache Kafka and Redis**.
+
+This mode enables event-based monitoring of orders, product updates, inventory changes, competitor price observations, and flash-sale activity.
+
+### Start the Docker Services
+
+Make sure Docker Desktop is installed and running.
 
 ```powershell
 docker compose up --build -d
+```
+
+Check running containers:
+
+```powershell
 docker compose ps
+```
+
+Monitor the event-processing worker:
+
+```powershell
 docker compose logs -f worker
 ```
 
-This starts Apache Kafka, Redis, the FastAPI API, the Kafka-to-Redis worker, and Streamlit.
-Open `http://localhost:8501`. The Dashboard and Flash Sale Detection pages refresh every
-five seconds while **Live dashboard refresh** is enabled. Creating orders and updating
-products, inventory, or competitor prices publishes events to Kafka. The worker maintains
-five-minute Redis rolling order windows and creates flash-sale alerts when the configured
-threshold is reached.
+Open the dashboard:
 
-Stop the stack with:
+```text
+http://localhost:8501
+```
+
+### Event Processing Workflow
+
+```text
+Product / Order / Inventory Updates
+                 │
+                 ▼
+          Apache Kafka
+                 │
+                 ▼
+          Background Worker
+                 │
+                 ▼
+              Redis
+                 │
+                 ▼
+       Rolling Order Windows
+                 │
+                 ▼
+        Flash Sale Detection
+                 │
+                 ▼
+          Dashboard Alerts
+```
+
+**Real-time mode capabilities:**
+
+- Kafka-based event publishing.
+- Background event consumption.
+- Redis-based five-minute rolling order windows.
+- Flash-sale alerts based on configured thresholds.
+- Dashboard refresh every five seconds when Live dashboard refresh is enabled.
+
+Stop the Docker services:
 
 ```powershell
 docker compose down
 ```
 
-Use `run_realtime_windows.bat` as a Windows shortcut for `docker compose up --build -d`.
+Alternatively, use:
 
-The original `run_windows.bat` remains available for the lightweight local mode (API +
-Streamlit only); Kafka and Redis event processing require the Docker Compose stack.
+```text
+run_realtime_windows.bat
+```
 
-See `docs/REALTIME_ARCHITECTURE.md` for the event flow, environment variables, threshold
-configuration, and the optional Apache Flink SQL starter in `streaming/flink/`.
+> Note: The standard `run_windows.bat` starts the lightweight local API and dashboard. Kafka and Redis event processing require Docker Compose.
 
-## Main workflow
+---
 
-1. Sign in to the workspace.
-2. Add products with SKU, cost, price bounds, stock, and competitor reference price.
-3. Record competitor price observations.
-4. Create orders to update sales history and reduce inventory.
-5. Train/retrain demand models and review MAE/RMSE/R².
-6. Generate a recommendation using profit, revenue, or balanced objective.
-7. Review the recommendation and explicitly approve it before a product price changes.
-8. Use the what-if simulator, inventory, alerts, price history, and monitoring pages.
+## 🔄 How PricePulse Works
 
-## Data and models
+The main workflow follows these steps:
 
-- `data/generated/sales_training.csv`: generated/synthetic training observations.
-- `data/generated/products.csv`: generated product catalogue seed data.
-- `pricepulse.db`: SQLite application database (products, orders, sales history, competitors,
-  recommendations, price history, alerts, model metrics and user records).
-- `ml_models/saved_models/`: trained scikit-learn/XGBoost model artifacts and metadata.
+1. **Sign In** — Access the PricePulse workspace.
+2. **Add Products** — Enter SKU, product cost, current price, price limits, stock, and competitor reference price.
+3. **Track Competitors** — Record competitor price observations.
+4. **Manage Orders** — Record orders and update sales history and inventory.
+5. **Train ML Models** — Train or retrain demand models and review MAE, RMSE, and R² metrics.
+6. **Generate Recommendations** — Select a profit, revenue, or balanced pricing objective.
+7. **Review & Approve** — Evaluate recommendations and explicitly approve price changes.
+8. **Analyze Performance** — Use the simulator, inventory, alerts, price history, and monitoring pages.
 
-The training data is synthetic and intended for demonstrating the workflow. Replace it with
-clean, permissioned business data before drawing commercial conclusions. The model estimates
-demand, not a guaranteed optimal market price. Elasticity is an associational estimate and is
-not evidence of causal price response.
+## 🧠 Machine Learning & Pricing Intelligence
 
-## Important safeguards
+PricePulse integrates machine learning and optimization techniques to support pricing decisions.
 
-- Price bounds, cost floor, inventory, and maximum price movement constrain recommendations.
-- Out-of-stock products are not eligible for recommendations.
-- Price changes require an explicit approval action.
-- Automatic price application is disabled by default.
-- Competitor observations in this build are entered through the API/UI or generated for demo;
-  no live Amazon/Flipkart feed is assumed.
+| Component | Purpose |
+|---|---|
+| Random Forest | Demand estimation using historical product and sales features. |
+| XGBoost | Gradient-boosted demand prediction. |
+| Price Elasticity | Estimates the association between price changes and demand. |
+| Price Optimization | Evaluates candidate prices against business objectives and constraints. |
+| Competitor Intelligence | Uses recorded competitor price observations. |
+| Flash Sale Detection | Identifies unusual order activity through rolling event windows. |
 
-## Tests
+### Pricing Objectives
+
+The recommendation engine supports three objectives:
+
+- **Profit Optimization** — Focus on improving estimated profit.
+- **Revenue Optimization** — Focus on estimated revenue.
+- **Balanced Optimization** — Balance revenue and profit considerations.
+
+### Pricing Safeguards
+
+- Cost-floor protection.
+- Minimum and maximum price limits.
+- Inventory-aware recommendations.
+- Maximum price movement constraints.
+- Out-of-stock product exclusion.
+- Explicit approval before price changes.
+- Automatic price application disabled by default.
+
+## 📁 Project Structure
+
+```text
+PricePulse/
+│
+├── backend/
+│   └── app/
+│       ├── routes/
+│       ├── models/
+│       ├── services/
+│       ├── pricing/
+│       ├── ml/
+│       └── monitoring/
+│
+├── frontend/
+│   └── app.py
+│
+├── data/
+│   └── generated/
+│       ├── sales_training.csv
+│       └── products.csv
+│
+├── ml_models/
+│   └── saved_models/
+│
+├── scripts/
+│   ├── generate_data.py
+│   ├── train_models.py
+│   ├── initialize_db.py
+│   └── market_simulation.py
+│
+├── streaming/
+│   └── flink/
+│
+├── tests/
+│
+├── docs/
+│   ├── REALTIME_ARCHITECTURE.md
+│   └── IMPLEMENTATION_SCOPE.md
+│
+├── requirements.txt
+├── setup_windows.bat
+├── run_windows.bat
+├── run_realtime_windows.bat
+├── docker-compose.yml
+└── .env.example
+```
+
+## 📊 Data & Database
+
+PricePulse uses SQLite for local application persistence.
+
+| File / Directory | Description |
+|---|---|
+| `pricepulse.db` | Main application database. |
+| `data/generated/sales_training.csv` | Synthetic sales training observations. |
+| `data/generated/products.csv` | Generated product catalogue seed data. |
+| `ml_models/saved_models/` | Trained model artifacts and metadata. |
+
+The database stores application information including:
+
+- Products and inventory.
+- Orders and sales history.
+- Competitor observations.
+- Pricing recommendations.
+- Price history.
+- Alerts and model metrics.
+- User records.
+
+## 🧪 Testing
+
+Run automated tests from the project root:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 pytest -q
 ```
 
-## Project layout
+## ⚠️ Implementation Scope & Limitations
 
-- `backend/app/` — FastAPI routes, authentication, SQLAlchemy models, pricing, ML, monitoring.
-- `frontend/app.py` — Streamlit user interface and Plotly visualizations.
-- `scripts/` — synthetic data generation, model training, DB initialization, market simulation.
-- `data/` — training and product CSV files.
-- `ml_models/saved_models/` — trained model files.
-- `tests/` — automated API/core tests.
-- `docs/` — architecture, schema, and API notes.
+PricePulse is a local academic implementation intended to demonstrate an intermediate-level dynamic pricing workflow.
 
-## Scope note
+- Training observations are synthetic and intended for demonstration.
+- Model demand estimates are not guaranteed optimal market prices.
+- Elasticity estimates are associational and do not establish causal price response.
+- Competitor observations are entered through the API/UI or generated for demonstration.
+- No live Amazon or Flipkart price feed is assumed.
+- Cloud AWS deployment, live third-party competitor APIs, customer clickstream ingestion, reinforcement learning, Apache Flink production processing, and sub-second production SLAs are not enabled in this local build.
 
-This is a complete local intermediate-level project and a foundation for the 4–5 week brief.
-Kafka/Flink streaming, Redis caching, cloud AWS deployment, live third-party competitor APIs,
-customer clickstream ingestion, reinforcement learning, and sub-second production SLAs are
-not enabled in this local build. They are documented as next-stage integrations rather than
-being represented as implemented features. See `docs/IMPLEMENTATION_SCOPE.md`.
+For more details, see:
+
+- `docs/REALTIME_ARCHITECTURE.md`
+- `docs/IMPLEMENTATION_SCOPE.md`
+
+## 🔮 Future Enhancements
+
+Potential next-stage integrations include:
+
+- Live competitor price API integrations.
+- Cloud deployment on AWS.
+- Customer clickstream ingestion.
+- Advanced demand forecasting.
+- Reinforcement learning for adaptive pricing.
+- Apache Flink-based stream processing.
+- Production-grade monitoring and scalability.
+
+## 🎓 Project Information
+
+**Project:** PricePulse — Adaptive Dynamic Pricing & Revenue Optimization Engine  
+**Domain:** Artificial Intelligence, Machine Learning, E-Commerce & Data Analytics  
+**Application Type:** Full-Stack Web Application  
+**Purpose:** Academic and educational implementation of intelligent pricing and revenue optimization.
+
+---
+
+<p align="center">
+  <b>⚡ PricePulse — Turning Market Data into Smarter Pricing Decisions.</b>
+  <br>
+  <i>Forecast smarter. Price better. Optimize revenue.</i>
+</p>
